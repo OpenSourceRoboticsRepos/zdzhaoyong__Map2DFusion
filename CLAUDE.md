@@ -67,3 +67,10 @@ Dataset layout: `<seq>/rgb/<name>.jpg`, `<seq>/trajectory.txt` (`name tx ty tz q
 docker build --progress=plain -t osrr/zdzhaoyong__map2dfusion:demo .
 docker run --rm --name osrr_map2dfusion -v /tmp/m2d_out:/out osrr/zdzhaoyong__map2dfusion:demo
 ```
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/zdzhaoyong__map2dfusion:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/zdzhaoyong__map2dfusion:demo osrr/zdzhaoyong__map2dfusion:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
