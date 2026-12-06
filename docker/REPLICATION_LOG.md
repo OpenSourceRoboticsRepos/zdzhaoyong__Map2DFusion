@@ -4,7 +4,7 @@ year: 2016
 repo: zdzhaoyong__Map2DFusion
 url: https://github.com/zdzhaoyong/Map2DFusion
 commit: cd7d2d2
-paper: Map2DFusion: Real-time incremental UAV image mosaicing based on monocular SLAM
+paper: "Map2DFusion: Real-time incremental UAV image mosaicing based on monocular SLAM"
 languages: C++ (Qt4, OpenGL, OpenCV 2.4; optional CUDA)
 ros: none
 upstream_docker: none
@@ -15,12 +15,12 @@ data: downloaded phantom3-village-kfs sample (git clone at build time, ~250 MB d
 demo: headless multi-band CPU fusion (Map2D.Type=3, the paper's method) of all 406 phantom3-village keyframes into an orthomosaic PNG
 run_command: docker build --progress=plain -t osrr/zdzhaoyong__map2dfusion:demo . && docker run --rm --name osrr_map2dfusion -v /tmp/m2d_out:/out osrr/zdzhaoyong__map2dfusion:demo
 result: success
-result_detail: phantom3-village-kfs: 406/406 frames fused (renderFrame mean 23.2 ms), mosaic 3584x3328 px at 0.318 m/px, area 1.03 km2, trajectory 7.67 km, visually seamless; 14.2 s wall (load ~6.3)
+result_detail: "phantom3-village-kfs: 406/406 frames fused (renderFrame mean 23.2 ms), mosaic 3584x3328 px at 0.318 m/px, area 1.03 km2, trajectory 7.67 km, visually seamless; 14.2 s wall (load ~6.3)"
 fixes: Ubuntu 14.04 instead of 16.04 (xenial libqglviewer is Qt5 -> Qt4/Qt5 clash abort at startup); make -j3 override of hard-coded -j8; -march=native replaced by -msse4.2 inside the image; headless run needs Win3D.Enable=0 ShouldStop=1 (else main.cpp waits forever)
 image_size: 1.23 GB
 build_minutes: 8.5
 work_minutes: 30
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
