@@ -91,7 +91,8 @@ Frame feeding is throttled by `Video.fps=30` in Default.cfg, so wall time ~ 406/
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/IROS/2016/repos/zdzhaoyong__Map2DFusion
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/zdzhaoyong__Map2DFusion.git
+cd zdzhaoyong__Map2DFusion
 docker build --progress=plain -t osrr/zdzhaoyong__map2dfusion:demo .
 docker run --rm --name osrr_map2dfusion -v /tmp/m2d_out:/out osrr/zdzhaoyong__map2dfusion:demo
 # -> /tmp/m2d_out/result.png, /tmp/m2d_out/map2dfusion.log
